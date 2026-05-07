@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ai-api-starter-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aiapi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aiapi}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_api}
+    ports:
+      - "5532:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aiapi}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Langfuse observability is added in Phase 6 once `/v1/chat` is wired.
+  # Self-hosted v2 needs only Postgres + the langfuse-web image. To enable,
+  # uncomment the block below and add a langfuse_db database in init-db.sql.
+  #
+  # langfuse:
+  #   image: langfuse/langfuse:2
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   ports:
+  #     - "3001:3000"
+  #   environment:
+  #     DATABASE_URL: postgresql://${POSTGRES_USER:-aiapi}:${POSTGRES_PASSWORD:-aiapi}@postgres:5432/langfuse_db
+  #     NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET}
+  #     SALT: ${LANGFUSE_SALT}
+  #     NEXTAUTH_URL: http://localhost:3001
+
+volumes:
+  postgres_data:

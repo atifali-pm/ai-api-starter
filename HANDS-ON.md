@@ -37,7 +37,7 @@ Then start Phase 0: scaffold the FastAPI app, docker-compose with Postgres+pgvec
 
 ## Phase plan
 
-- [ ] Phase 0: FastAPI scaffold, docker-compose (Postgres+pgvector, Langfuse), `.env.example`, project layout, healthcheck endpoint
+- [x] Phase 0 DONE 2026-05-07. FastAPI app at `src/ai_api_starter/main.py` with `/`, `/health`, `/v1/version`. Pydantic-settings config in `config.py`. docker-compose boots Postgres 16 + pgvector 0.8.2 + auto-applied schema (`tenants` table seeded with the `local` dev tenant). Langfuse v2 deferred to Phase 6 (commented block in compose file). Lint clean (ruff), boot verified end-to-end with curl against `/health` returning provider-key + DB-config flags.
 - [ ] Phase 1: Pydantic v2 schemas (`ChatRequest`, `ChatResponse`, `Citation`, `RAGContext`); validation tests for happy and error paths
 - [ ] Phase 2: `/v1/chat` endpoint with Claude integration; structured output enforced via Pydantic; typed response
 - [ ] Phase 3: Multi-LLM router in `routes/llm.py`; Claude primary, OpenAI fallback on rate limit or outage; provider used logged in response
